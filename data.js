@@ -343,6 +343,57 @@ window.GTB = {
    }
   },
   {
+   "name": "Qwen4-35B-A3B (NVFP4)",
+   "agent": "direct",
+   "condition": "direct, thinking mode (reasoning effort high, T 1.0), 32,768 tok",
+   "max_tokens": "32,768",
+   "kind": "score",
+   "n": 338,
+   "correct": 213,
+   "pct": 63.0,
+   "ci95": [
+    57.8,
+    68.0
+   ],
+   "by_method": {
+    "pile_axial": [
+     37,
+     62
+    ],
+    "pile_group": [
+     18,
+     36
+    ],
+    "retaining_wall": [
+     50,
+     77
+    ],
+    "seepage": [
+     33,
+     41
+    ],
+    "shallow_bearing": [
+     36,
+     42
+    ],
+    "shallow_settlement": [
+     13,
+     37
+    ],
+    "slope_stability": [
+     26,
+     43
+    ]
+   },
+   "notes": "Thinking on, top-p 0.95, top-k 20, one sample. vLLM 0.36 nightly on one RTX 5090 (Vast), weights TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm, NVFP4 KV cache. 84 of 338 replies hit the 32,768-token cap before the answer block and score zero; 83.9 % of the answered problems are right.",
+   "source": "maintainer",
+   "vs": {
+    "gained": 78,
+    "lost": 28,
+    "p": 1.25e-06
+   }
+  },
+  {
    "name": "Qwen3.8-27B",
    "agent": "direct",
    "condition": "direct, greedy, 8,192 tok",
@@ -438,6 +489,57 @@ window.GTB = {
     "gained": 18,
     "lost": 25,
     "p": 0.36
+   }
+  },
+  {
+   "name": "Qwen4-35B-A3B (NVFP4)",
+   "agent": "vote",
+   "condition": "majority vote of 8 samples, 8,192 tok",
+   "max_tokens": "8,192",
+   "kind": "score",
+   "n": 338,
+   "correct": 199,
+   "pct": 58.9,
+   "ci95": [
+    53.6,
+    64.0
+   ],
+   "by_method": {
+    "pile_axial": [
+     35,
+     62
+    ],
+    "pile_group": [
+     20,
+     36
+    ],
+    "retaining_wall": [
+     48,
+     77
+    ],
+    "seepage": [
+     21,
+     41
+    ],
+    "shallow_bearing": [
+     32,
+     42
+    ],
+    "shallow_settlement": [
+     13,
+     37
+    ],
+    "slope_stability": [
+     30,
+     43
+    ]
+   },
+   "notes": "Self-consistency, no reference used to pick the answer; thinking off, T 0.6. vLLM 0.36 nightly on one RTX 5090 (Vast), weights TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm, NVFP4 KV cache.",
+   "source": "maintainer",
+   "vs": {
+    "gained": 57,
+    "lost": 21,
+    "p": 5.57e-05
    }
   },
   {
@@ -592,6 +694,53 @@ window.GTB = {
     "lost": 8,
     "p": 4.04e-07
    }
+  },
+  {
+   "name": "Qwen4-35B-A3B (NVFP4)",
+   "agent": "direct",
+   "condition": "direct, greedy, 8,192 tok",
+   "max_tokens": "8,192",
+   "kind": "score",
+   "n": 338,
+   "correct": 163,
+   "pct": 48.2,
+   "ci95": [
+    42.9,
+    53.5
+   ],
+   "by_method": {
+    "pile_axial": [
+     30,
+     62
+    ],
+    "pile_group": [
+     17,
+     36
+    ],
+    "retaining_wall": [
+     34,
+     77
+    ],
+    "seepage": [
+     18,
+     41
+    ],
+    "shallow_bearing": [
+     27,
+     42
+    ],
+    "shallow_settlement": [
+     6,
+     37
+    ],
+    "slope_stability": [
+     31,
+     43
+    ]
+   },
+   "notes": "Thinking off. vLLM 0.36 nightly on one RTX 5090 (Vast), weights TechPrototyper/Qwen4-35B-A3B-NVFP4-W4A16-vllm, NVFP4 KV cache. A check with the official BF16 weights gave 162/338 against 163/338 (38 and 39 discordant problems, McNemar p = 1), so the 4-bit weights do not change the score.",
+   "source": "maintainer",
+   "vs": null
   },
   {
    "name": "Qwen3.5-9B",
@@ -1187,6 +1336,53 @@ window.GTB = {
    },
    "notes": "Upper bound, not a deployable score.",
    "source": "paper",
+   "vs": null
+  },
+  {
+   "name": "Qwen4-35B-A3B (NVFP4)",
+   "agent": "vote",
+   "condition": "pass@8 (any of 8 samples right), 8,192 tok",
+   "max_tokens": "8,192",
+   "kind": "oracle",
+   "n": 338,
+   "correct": 255,
+   "pct": 75.4,
+   "ci95": [
+    70.6,
+    79.7
+   ],
+   "by_method": {
+    "pile_axial": [
+     42,
+     62
+    ],
+    "pile_group": [
+     26,
+     36
+    ],
+    "retaining_wall": [
+     58,
+     77
+    ],
+    "seepage": [
+     32,
+     41
+    ],
+    "shallow_bearing": [
+     38,
+     42
+    ],
+    "shallow_settlement": [
+     20,
+     37
+    ],
+    "slope_stability": [
+     39,
+     43
+    ]
+   },
+   "notes": "Upper bound, not a deployable score.",
+   "source": "maintainer",
    "vs": null
   },
   {

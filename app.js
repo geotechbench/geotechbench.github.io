@@ -46,7 +46,7 @@
       }).join("");
       var src = r.source === "community"
         ? '<a class="badge badge--community" href="https://github.com/' + esc(r.contributor) + '" onclick="event.stopPropagation()">@' + esc(r.contributor) + "</a>"
-        : '<span class="badge">paper</span>';
+        : '<span class="badge">' + (r.source === "maintainer" ? "maintainer run" : "paper") + "</span>";
       var cond = esc(r.condition.replace(/, [\d,]+ tok$/, "")) + (isOracle ? " <em>(upper bound)</em>" : "");
       html += '<tr class="row' + (open ? " row--open" : "") + (i === 0 && !isOracle ? " row--lead" : "") + '" data-key="' + esc(key) + '">' +
         '<td class="num">' + (isOracle ? "&ndash;" : rank) + "</td>" +
